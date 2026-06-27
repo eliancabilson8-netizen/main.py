@@ -1,0 +1,21 @@
+import streamlit as st
+import pandas as pd
+import yfinance as yf
+
+@st.cache_data
+def carregar(empresa):
+    dados_acao=yf.ticker(empresa)
+    coatacoes_acao = dados_acao.history(period="1d",start="2010-01-01",end="2024-07-01")
+    cotacoes_acao=cotacoes_acao(("close"))
+  # peparar as visualizacoes  
+    return cotacoes_acao
+    dados=carregar_dados("itub4.sa")
+    print(dados)
+
+st.write("""
+#app preco de acoes
+o grafico abaixo representa a evolucao do precos das acoes de itau(itub4 ao longo dos anos)""")# markdown
+st.line_chart("dados")
+st.write("""
+# fim do app""")
+
